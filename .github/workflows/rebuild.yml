@@ -1,0 +1,54 @@
+name: Rebuild registered books
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-books
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repository: Sergi-Lopez-Ruiz/Nirvana-aguantame-el-cubata
+            name: Nirvana
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ matrix.repository }}
+          ref: main
+          path: manuscript
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu-core
+          python -m pip install -r requirements.txt
+      - name: Check manuscript and build without publishing
+        working-directory: manuscript
+        run: |
+          git rev-parse HEAD >> "$GITHUB_STEP_SUMMARY"
+          python ../tests/test_book.py
+          python ..
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}-preview
+          path: manuscript/_site/
+          if-no-files-found: error
+          retention-days: 7

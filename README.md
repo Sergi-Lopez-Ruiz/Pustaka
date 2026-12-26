@@ -26,3 +26,7 @@ Las ediciones quedan en `dist/` y la web en `_site/`. La compilación local no p
 ## Publicación
 
 El flujo reutilizable [publish.yml](.github/workflows/publish.yml) se ejecuta en el repositorio del libro. La publicación manual usa la referencia elegida y la publicación de una versión usa su etiqueta. Ambas descargan Pustaka desde main y registran el commit utilizado. Solo la fase `discussions` necesita escribir en GitHub Discussions. Para publicar hacen falta Pages con GitHub Actions y la categoría de debates «Capítulos».
+
+## Regeneración al cambiar Pustaka
+
+Cada actualización de main ejecuta [rebuild.yml](.github/workflows/rebuild.yml) sobre los libros públicos enumerados en su matriz. Para registrar otra obra, añade su repositorio y un nombre de artefacto único. La prueba toma el manuscrito de main, comprueba los debates con datos simulados y guarda la web con los PDF y EPUB durante siete días en Actions. Las ediciones publicadas, el manuscrito y los debates permanecen intactos. Para actualizar Pages usa el flujo del libro.
