@@ -34,3 +34,15 @@ Cada cambio de main activa [rebuild.yml](.github/workflows/rebuild.yml), que lla
 La primera tarea usa [changes.py](changes.py) para comparar el árbol anterior al envío con el nuevo, incluidas eliminaciones y renombrados. Los cambios exclusivamente documentales en la raíz y en docs o guides, las pruebas y los archivos de mantenimiento indicados en el filtro no requieren compilar. El resto, incluidos gráficos, fuentes, plantillas, scripts y dependencias, activa la generación. Si no está disponible la base de comparación o se inicia a mano, se genera la edición completa. Los envíos que solo afectan a documentación no cancelan una compilación anterior.
 
 La segunda tarea usa exactamente el commit de Pustaka que pasó el filtro y el manuscrito de main. Verifica los debates con datos simulados y guarda la web con los PDF y EPUB durante siete días en Actions. Las ediciones publicadas, el manuscrito y los debates permanecen intactos. Para actualizar Pages usa el flujo de publicación del libro.
+
+### Ejemplos del filtro
+
+| Cambio en Pustaka | Resultado |
+| --- | --- |
+| Solo este README o pruebas | Comprueba los cambios y omite la edición |
+| Una plantilla, un logotipo o una fuente | Regenera la obra |
+| Una corrección en el generador y otra en documentación | Regenera la obra |
+| Un recurso que se elimina o se mueve a documentación | Regenera la obra |
+| Ejecución manual | Fuerza la generación |
+
+Puedes revisar el [flujo del libro](https://github.com/Sergi-Lopez-Ruiz/Nirvana-aguantame-el-cubata/blob/main/.github/workflows/pustaka.yml) y el [historial de regeneraciones](https://github.com/Sergi-Lopez-Ruiz/Pustaka/actions/workflows/rebuild.yml). Para probar localmente el filtro ejecuta `python tests/test_changes.py` desde Pustaka.
