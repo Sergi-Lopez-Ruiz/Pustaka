@@ -40,7 +40,7 @@ def fragment(name: str) -> str:
     return path.read_text(encoding="utf-8").rstrip("\n") if path.is_file() else ""
 
 
-HEAD = fragment("head.html")
+HEAD = fragment("head.html") + "\n"
 HOME_HEAD = fragment("home-head.html")
 HOME = fragment("home.html")
 
@@ -257,7 +257,7 @@ def shell(lang: str, all_docs: dict, current: int | None, title: str, body: str,
     topic = discussion_url(lang, current) if current is not None else None
     community_url = topic or f"{REPO_URL}/discussions"
     community_label = t["discuss_chapter"] if topic else t["change"]
-    home_head = HOME_HEAD.replace("{prefix}", e(prefix)) if current is None else ""
+    home_head = HOME_HEAD.replace("{prefix}", e(prefix)) if current is None else "\n" * HOME_HEAD.count("\n")
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
