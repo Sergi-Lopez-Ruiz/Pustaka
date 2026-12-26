@@ -171,7 +171,7 @@ def run(args: list[str]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default=os.environ.get("BOOK_VERSION", "V0.1.0"))
+    parser.add_argument("--version", default=os.environ.get("BOOK_VERSION", ""))
     parser.add_argument("--only", nargs="*", help="Restrict generation to one or more configured languages")
     options = parser.parse_args()
     if not shutil.which("pandoc"):

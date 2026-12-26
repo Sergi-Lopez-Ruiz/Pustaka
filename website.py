@@ -25,7 +25,7 @@ from project import (CONFIG, CUSTOM, DEFAULT_LANG, DOCS, ENGINE, GROUPS, LANGS,
                      group as part_for, part_title, route)
 
 OUT = ROOT / "_site"
-VERSION = canonical_version(os.environ.get("SITE_VERSION", "V0.1.0"))
+VERSION = canonical_version(os.environ.get("SITE_VERSION", ""))
 REPO_URL = CONFIG["repo_url"].rstrip("/")
 LICENSE_URL = CONFIG["license_url"]
 REPO_LICENSE_URL = f"{REPO_URL}/blob/main/LICENSE.md"

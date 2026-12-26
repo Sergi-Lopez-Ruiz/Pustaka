@@ -73,7 +73,7 @@ def discover(lang: str) -> dict[int, Path]:
 
 def canonical_version(raw: str) -> str:
     """Use V0.1.0 on the book even when GitHub tags are lowercase v0.1.0."""
-    value = (raw or "").strip() or "V0.1.0"
+    value = (raw or "").strip() or CONFIG.get("version", "V0.1.0")
     matched = re.fullmatch(r"[vV](\d+)\.(\d+)\.(\d+)", value)
     if matched:
         return "V" + ".".join(matched.groups())

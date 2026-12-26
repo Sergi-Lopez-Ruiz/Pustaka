@@ -46,3 +46,5 @@ La segunda tarea usa exactamente el commit de Pustaka que pasó el filtro y el m
 | Ejecución manual | Fuerza la generación |
 
 Puedes revisar el [flujo del libro](https://github.com/Sergi-Lopez-Ruiz/Nirvana-aguantame-el-cubata/blob/main/.github/workflows/pustaka.yml) y el [historial de regeneraciones](https://github.com/Sergi-Lopez-Ruiz/Pustaka/actions/workflows/rebuild.yml). Para probar localmente el filtro ejecuta `python tests/test_changes.py` desde Pustaka.
+
+La propiedad opcional `version` de `book.json` fija la versión de las compilaciones locales, vistas previas y publicaciones manuales. Una etiqueta de release o la opción `--version` tienen prioridad. Los libros sin versión conservan el valor predeterminado V0.1.0.

@@ -21,7 +21,7 @@ jobs:
       - name: Check out the publication version
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.release.tag_name || github.ref }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Check out Pustaka
         uses: actions/checkout@v5
@@ -41,11 +41,11 @@ jobs:
       - name: Install website and book build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-plain-generic lmodern fonts-dejavu-core
           python -m pip install -r .pustaka/requirements.txt
       - name: Generate PDFs and EPUBs for available languages
         env:
-          BOOK_VERSION: ${{ github.event.release.tag_name || 'V0.1.0' }}
+          BOOK_VERSION: ${{ github.event.release.tag_name || '' }}
         run: python .pustaka books
       - name: Find or create one GitHub Discussion per chapter
         env:
@@ -54,7 +54,7 @@ jobs:
         run: python .pustaka discussions
       - name: Generate multilingual website with book downloads
         env:
-          SITE_VERSION: ${{ github.event.release.tag_name || 'V0.1.0' }}
+          SITE_VERSION: ${{ github.event.release.tag_name || '' }}
           REQUIRE_DISCUSSIONS: '1'
           SOURCE_REF: ${{ github.event.release.tag_name || 'main' }}
         run: python .pustaka web
