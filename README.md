@@ -29,4 +29,8 @@ El flujo reutilizable [publish.yml](.github/workflows/publish.yml) se ejecuta en
 
 ## Regeneración al cambiar Pustaka
 
-Cada actualización de main ejecuta [rebuild.yml](.github/workflows/rebuild.yml) sobre los libros públicos enumerados en su matriz. Para registrar otra obra, añade su repositorio y un nombre de artefacto único. La prueba toma el manuscrito de main, comprueba los debates con datos simulados y guarda la web con los PDF y EPUB durante siete días en Actions. Las ediciones publicadas, el manuscrito y los debates permanecen intactos. Para actualizar Pages usa el flujo del libro.
+Cada cambio de main activa [rebuild.yml](.github/workflows/rebuild.yml), que llama al flujo de cada libro. Ese flujo identifica la obra y delega en [edition.yml](.github/workflows/edition.yml). Las ejecuciones iniciadas por Pustaka aparecen en Actions de Pustaka. Para registrar otra obra, añade una llamada a su flujo y configura en él la ruta del repositorio y un nombre de artefacto único.
+
+La primera tarea usa [changes.py](changes.py) para comparar el árbol anterior al envío con el nuevo, incluidas eliminaciones y renombrados. Los cambios exclusivamente documentales en la raíz y en docs o guides, las pruebas y los archivos de mantenimiento indicados en el filtro no requieren compilar. El resto, incluidos gráficos, fuentes, plantillas, scripts y dependencias, activa la generación. Si no está disponible la base de comparación o se inicia a mano, se genera la edición completa. Los envíos que solo afectan a documentación no cancelan una compilación anterior.
+
+La segunda tarea usa exactamente el commit de Pustaka que pasó el filtro y el manuscrito de main. Verifica los debates con datos simulados y guarda la web con los PDF y EPUB durante siete días en Actions. Las ediciones publicadas, el manuscrito y los debates permanecen intactos. Para actualizar Pages usa el flujo de publicación del libro.

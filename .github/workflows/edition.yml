@@ -1,0 +1,79 @@
+name: Check Pustaka changes and generate an edition
+on:
+  workflow_call:
+    inputs:
+      book:
+        required: true
+        type: string
+      name:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.filter.outputs.build }}
+      engine: ${{ steps.revision.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: Sergi-Lopez-Ruiz/Pustaka
+          ref: ${{ github.repository == 'Sergi-Lopez-Ruiz/Pustaka' && github.sha || 'main' }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Check changed files before installing build tools
+        id: filter
+        env:
+          BEFORE: ${{ github.event_name == 'push' && github.repository == 'Sergi-Lopez-Ruiz/Pustaka' && github.event.before || '' }}
+          AFTER: ${{ steps.revision.outputs.sha }}
+        run: python3 changes.py
+      - name: Test change selection
+        run: python3 tests/test_changes.py
+
+  edition:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: Sergi-Lopez-Ruiz/Pustaka
+          ref: ${{ needs.check.outputs.engine }}
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ inputs.book }}
+          ref: main
+          path: manuscript
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install build tools
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update
+          sudo apt-get -o Acquire::Retries=2 install -y --no-install-recommends pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-plain-generic lmodern fonts-dejavu-core
+          python -m pip install -r requirements.txt
+      - name: Check manuscript and build without publishing
+        working-directory: manuscript
+        run: |
+          echo "Pustaka $(git -C .. rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Book $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          python ../tests/test_book.py
+          python ..
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.name }}-preview
+          path: manuscript/_site/
+          if-no-files-found: error
+          retention-days: 7
