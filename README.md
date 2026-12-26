@@ -14,3 +14,15 @@ python ../Pustaka
 ```
 
 Las ediciones quedan en `dist/` y la web en `_site/`. La compilación local no publica ni crea conversaciones. Consulta `python ../Pustaka --help` para ejecutar una sola fase.
+
+## Contrato del libro
+
+- `book.json` contiene título, idiomas, URL del repositorio, licencia, prefijo de descargas, grupos de capítulos y presentación por idioma. `seo.json` contiene autor, URL pública, títulos traducidos y descripciones. Usa como referencia [la configuración de Nirvana](https://github.com/Sergi-Lopez-Ruiz/Nirvana-aguantame-el-cubata/blob/main/book.json).
+- En `docs/<idioma>/`, el prefijo identifica traducciones y enlaces permanentes. Usa `0-` para agradecimientos, `00-` para el prólogo, dos cifras para capítulos, 90–98 para apéndices y 99 para bibliografía. El título sale del primer encabezado. La edición parcial se calcula respecto al idioma principal.
+- Cada terna de `chapter_groups` declara sección, inicio y fin incluidos. Las secciones 1–5 toman los títulos de `presentation.<idioma>.parts`. Las secciones −1, 0, 6 y 7 corresponden a agradecimientos, prólogo, apéndices y bibliografía. La interfaz incluye español, alemán e inglés.
+- `logo.png` y `LICENSE.md` pertenecen al libro. Las ilustraciones se colocan en `docs/assets/`. Los recursos de `custom/assets/` se copian al sitio. `custom/head.html`, `custom/home-head.html` y `custom/home.html` son opcionales. Se insertan como HTML de confianza en la cabecera global, la cabecera de portada y la portada. El segundo admite `{prefix}` y el tercero admite `{lang}`, `{widget_label}` y `{reset_label}`.
+- `discussion_marker` mantiene la identidad de los hilos al migrar un libro. Desde el libro, `python ../Pustaka/tests/test_book.py` verifica el inventario, la detección de duplicados y la reutilización de debates sin acceso a la red.
+
+## Publicación
+
+El flujo reutilizable [publish.yml](.github/workflows/publish.yml) se ejecuta en el repositorio del libro. La publicación manual usa la referencia elegida y la publicación de una versión usa su etiqueta. Ambas descargan Pustaka desde main y registran el commit utilizado. Solo la fase `discussions` necesita escribir en GitHub Discussions. Para publicar hacen falta Pages con GitHub Actions y la categoría de debates «Capítulos».

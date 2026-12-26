@@ -1,0 +1,29 @@
+{
+  "es": {
+    "prologue": "Prólogo",
+    "appendices": "Apéndices",
+    "bibliography": "Bibliografía",
+    "draft": "Edición en desarrollo",
+    "partial": "Edición parcial: traducción en curso",
+    "online": "Debatir este capítulo",
+    "contents": "Índice"
+  },
+  "en": {
+    "prologue": "Prologue",
+    "appendices": "Appendices",
+    "bibliography": "Bibliography",
+    "draft": "Work in progress",
+    "partial": "Partial edition: translation in progress",
+    "online": "Discuss this chapter",
+    "contents": "Contents"
+  },
+  "de": {
+    "prologue": "Prolog",
+    "appendices": "Anhänge",
+    "bibliography": "Bibliographie",
+    "draft": "Ausgabe in Bearbeitung",
+    "partial": "Teilausgabe: Übersetzung in Arbeit",
+    "online": "Dieses Kapitel diskutieren",
+    "contents": "Inhalt"
+  }
+}
