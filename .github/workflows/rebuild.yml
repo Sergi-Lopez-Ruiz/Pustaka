@@ -10,3 +10,5 @@ permissions:
 jobs:
   nirvana:
     uses: Sergi-Lopez-Ruiz/Nirvana-aguantame-el-cubata/.github/workflows/pustaka.yml@main
+  lev_shomea:
+    uses: Sergi-Lopez-Ruiz/Lev_Shomea/.github/workflows/pustaka.yml@main
