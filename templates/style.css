@@ -56,3 +56,18 @@ a{color:inherit}a:hover{color:var(--accent)}.skip{position:absolute;left:-9999px
 .chapter-nav a.bibliography-link.active{color:#285d46}
 .chapter-card.bibliography-card{grid-template-columns:1fr 22px}
 @media(prefers-color-scheme:dark){.chapter-nav a.bibliography-link{color:#839786}.chapter-nav a.bibliography-link.active{color:#b7e1c8}}
+
+/* Keep both edition links reachable on narrow screens. */
+.topbar-inner:has(.editions){flex-wrap:wrap;gap:8px 16px}
+.editions{display:flex;align-items:center;gap:3px;font-size:.85rem}
+.editions span{margin-right:5px}
+.editions a{display:grid;place-items:center;min-width:42px;min-height:40px;border:1px solid var(--border);border-radius:8px;color:inherit;text-decoration:none}
+.editions a[aria-current]{background:var(--ink);color:var(--paper,#fff);font-weight:700}
+.editions a:hover,.editions a:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+@media(max-width:600px){
+ .topbar-inner:has(.editions){padding:8px 12px}
+ .editions span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .editions + .brand{flex:1;white-space:normal;gap:6px}
+ .editions + .brand small{display:none}
+ .editions ~ .topbar-actions{flex-wrap:wrap;gap:8px}
+}

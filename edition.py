@@ -17,7 +17,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from project import (CONFIG, DOCS, ENGINE, ROOT, SEO, canonical_version,
+from project import (MANIFEST, CONFIG, DOCS, ENGINE, ROOT, SEO, canonical_version,
                      discover, find_logo, group, part_title, route)
 from seo import base_url
 
@@ -232,7 +232,7 @@ def main() -> None:
                 "partial": partial, "missing": sorted(reference - set(docs)),
             }
             print(f"{lang}: {len(docs)} documents -> {pdf.name}, {epub.name}", flush=True)
-    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Created {len(manifest['languages'])} language editions in {out}")
 
 

@@ -10,8 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path.cwd()
-manifest_file = ROOT / 'dist' / 'manifest.json'
-site_root = ROOT / '_site'
+from project import MANIFEST as manifest_file, SITE as site_root
 if not manifest_file.is_file():
     raise SystemExit('ERROR: dist/manifest.json missing. Generate books before the website.')
 manifest = json.loads(manifest_file.read_text(encoding='utf-8'))

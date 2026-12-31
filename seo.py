@@ -20,7 +20,7 @@ XHTML_NS = "http://www.w3.org/1999/xhtml"
 ET.register_namespace("", SITEMAP_NS)
 ET.register_namespace("xhtml", XHTML_NS)
 
-from project import CONFIG, DEFAULT_LANG, SEO
+from project import ARCHIVE, CONFIG, DEFAULT_LANG, SEO
 
 
 def base_url(repo_url: str) -> str:
@@ -37,7 +37,7 @@ def base_url(repo_url: str) -> str:
     parts = urlsplit(url)
     if parts.scheme != "https" or not parts.netloc or parts.query or parts.fragment:
         raise ValueError("site_url must be an HTTPS address without query or fragment")
-    return url.rstrip("/") + "/"
+    return url.rstrip("/") + "/" + (ARCHIVE + "/" if ARCHIVE else "")
 
 
 def canonical(base: str, lang: str, current: int | None, route) -> str:

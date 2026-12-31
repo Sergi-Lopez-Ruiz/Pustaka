@@ -24,12 +24,13 @@ from project import (CONFIG, CUSTOM, DEFAULT_LANG, DOCS, ENGINE, GROUPS, LANGS,
                      PARTS, ROOT, canonical_version, discover, find_logo,
                      group as part_for, part_title, route)
 
-OUT = ROOT / "_site"
+from project import ACTIVE, ARCHIVE, EDITIONS, MANIFEST, SITE
+OUT = SITE
 VERSION = canonical_version(os.environ.get("SITE_VERSION", ""))
 REPO_URL = CONFIG["repo_url"].rstrip("/")
 LICENSE_URL = CONFIG["license_url"]
 REPO_LICENSE_URL = f"{REPO_URL}/blob/main/LICENSE.md"
-BOOKS_FILE = ROOT / "dist" / "manifest.json"
+BOOKS_FILE = MANIFEST
 BOOKS = json.loads(BOOKS_FILE.read_text(encoding="utf-8")) if BOOKS_FILE.is_file() else {"languages": {}}
 DISCUSSIONS_FILE = ROOT / "dist" / "discussions.json"
 DISCUSSIONS = json.loads(DISCUSSIONS_FILE.read_text(encoding="utf-8")) if DISCUSSIONS_FILE.is_file() else {"pages": {}}
@@ -245,6 +246,21 @@ def header_downloads(lang: str, prefix: str) -> str:
 
 def shell(lang: str, all_docs: dict, current: int | None, title: str, body: str, prefix: str, description: str) -> str:
     t = UI[lang]
+    switcher = ""
+    if EDITIONS:
+        root = prefix + ("../" if ARCHIVE else "")
+        links = []
+        for version, folder in EDITIONS.items():
+            base = "" if version == CONFIG["version"] else f"v{version}/"
+            destination = ROOT / folder / lang
+            page = route(current) if current is not None else ""
+            suffix = page + "/" if page and any(destination.glob(page + "[-_]*.md")) else ""
+            url = f"{root}{base}{lang}/{suffix}"
+            state = ' aria-current="true"' if version == ACTIVE else ""
+            links.append(f'<a href="{e(url)}"{state}>{e(version)}</a>')
+        label = e(t["version_label"])
+        switcher = f'<nav class="editions" aria-label="{label}"><span>{label}</span>{"".join(links)}</nav>'
+    badge = "" if switcher else f'<span class="version">{e(t["version_label"])} {e(VERSION)}</span>'
     nav_html = nav(lang, all_docs, current, prefix)
     langs = language_options(lang, current, all_docs, prefix)
     download_nav = sidebar_downloads(lang, prefix)
@@ -271,8 +287,8 @@ def shell(lang: str, all_docs: dict, current: int | None, title: str, body: str,
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-<a class="brand" href="{e(home)}"><img class="brand-logo" src="{e(prefix)}assets/logo.png" alt="" width="42" height="42"><span><strong>{e(t["brand_title"])}</strong><small>{e(t["brand_subtitle"])}</small></span></a>
-<div class="topbar-actions">{download_header}<span class="version">{e(t["version_label"])} {e(VERSION)}</span><a class="community-link" href="{e(community_url)}" target="_blank" rel="noopener noreferrer">{e(community_label)} ↗</a></div>
+{switcher}<a class="brand" href="{e(home)}"><img class="brand-logo" src="{e(prefix)}assets/logo.png" alt="" width="42" height="42"><span><strong>{e(t["brand_title"])}</strong><small>{e(t["brand_subtitle"])}</small></span></a>
+<div class="topbar-actions">{download_header}{badge}<a class="community-link" href="{e(community_url)}" target="_blank" rel="noopener noreferrer">{e(community_label)} ↗</a></div>
 </div></header>
 <div class="layout"><aside class="sidebar"><div class="languages" aria-label="{e(t['language'])}">{langs}</div>{download_nav}{nav_html}</aside>
 <div class="main-column"><main id="main">{body}</main><footer class="footer"><span>{e(t['unfinished'])}</span><span>{e(t['license'])} <a href="{e(LICENSE_URL)}" target="_blank" rel="noopener noreferrer">{e(CONFIG['license'])}</a> · <a href="{e(REPO_LICENSE_URL)}" target="_blank" rel="noopener noreferrer">{e(t['license_repo'])} ↗</a></span></footer></div></div>

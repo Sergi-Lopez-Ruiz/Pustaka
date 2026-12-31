@@ -48,3 +48,18 @@ La segunda tarea usa exactamente el commit de Pustaka que pasó el filtro y el m
 Puedes revisar el [flujo del libro](https://github.com/Sergi-Lopez-Ruiz/Nirvana-aguantame-el-cubata/blob/main/.github/workflows/pustaka.yml) y el [historial de regeneraciones](https://github.com/Sergi-Lopez-Ruiz/Pustaka/actions/workflows/rebuild.yml). Para probar localmente el filtro ejecuta `python tests/test_changes.py` desde Pustaka.
 
 La propiedad opcional `version` de `book.json` fija la versión de las compilaciones locales, vistas previas y publicaciones manuales. Una etiqueta de release o la opción `--version` tienen prioridad. Los libros sin versión conservan el valor predeterminado V0.1.0.
+
+## Ediciones simultáneas
+
+Para publicar dos manuscritos, añade a un libro existente estos campos de nivel superior en `book.json`.
+
+```json
+{
+  "version": "2.0",
+  "editions": {"1.0": "docs", "2.0": "borradores/2.0"}
+}
+```
+
+Cada carpeta contiene subcarpetas por idioma. La versión predeterminada conserva las URL habituales. Las demás se publican en `v1.0/`, etc. El selector usa prefijos de capítulo comunes. Si falta el capítulo de destino abre el índice del idioma. Los debates comparten identificadores entre ediciones.
+
+Ejecuta `python ../Pustaka` desde el libro. Los PDF y EPUB de todas las ediciones quedan en `dist/`, con un manifiesto por edición. Los nombres de edición se toman de la configuración aunque se publique una etiqueta de Git. Los libros sin `editions` mantienen el comportamiento anterior.

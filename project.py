@@ -1,15 +1,21 @@
 """Shared chapter selection, titles and paths. Run in the book directory."""
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
 ROOT = Path.cwd()
-DOCS = ROOT / "docs"
 CUSTOM = ROOT / "custom"
 CONFIG = json.loads((ROOT / "book.json").read_text(encoding="utf-8"))
 SEO = json.loads((ROOT / "seo.json").read_text(encoding="utf-8"))
+EDITIONS = CONFIG.get("editions", {})
+ACTIVE = os.environ.get("PUSTAKA_EDITION") or CONFIG.get("version")
+DOCS = ROOT / (EDITIONS[ACTIVE] if EDITIONS else "docs")
+ARCHIVE = f"v{ACTIVE}" if EDITIONS and ACTIVE != CONFIG["version"] else ""
+SITE = ROOT / "_site" / ARCHIVE
+MANIFEST = ROOT / "dist" / (f"manifest-{ARCHIVE}.json" if ARCHIVE else "manifest.json")
 DEFAULT_LANG = CONFIG["default_language"]
 LANGS = list(dict.fromkeys(CONFIG["languages"]))
 if DEFAULT_LANG not in LANGS or not all(re.fullmatch("[a-z]{2}", l) for l in LANGS):
